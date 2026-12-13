@@ -3,36 +3,39 @@ class Solution {
 
     public int longestCycle(ArrayList<ArrayList<Integer>> adj) {
 
-        int v = adj.size();
-        int res = -1;
+        int n = adj.size();
+        int[] time = new int[n];
 
-        for (int i = 0; i < v; i++) {
+        int timer = 1;
+        int ans = -1;
 
-            boolean[] vis = new boolean[v];
+        for (int i = 0; i < n; i++) {
 
-            int p = i, c = 0;
-            boolean de = false;
+            if (time[i] != 0) continue;
 
-            while (!vis[p]) {
+            int curr = i;
+            int startTime = timer;
 
-                vis[p] = true;
-                c++;
+            while (curr != -1 && time[curr] == 0) {
 
-                if (!adj.get(p).isEmpty()) {
-                    p = adj.get(p).get(0);
-                } 
-                else {
-                    de = true;
-                    break;
+                time[curr] = timer++;
+
+                if (adj.get(curr).isEmpty()) {
+                    curr = -1;
+                } else {
+                    curr = adj.get(curr).get(0);
                 }
             }
 
-            if (!de && p == i) {
-                res = Math.max(res, c);
+            // Check whether we entered a cycle
+            if (curr != -1 && time[curr] >= startTime) {
+
+                int len = timer - time[curr];
+                ans = Math.max(ans, len);
             }
         }
 
-        return res;
+        return ans;
     }
 }
 
